@@ -1,0 +1,1235 @@
+<!doctype html>
+<html lang="en">
+ <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>All About Rainforests</title>
+  <script src="/_sdk/element_sdk.js"></script>
+  <style>
+    html, body {
+      height: 100%;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      box-sizing: border-box;
+      font-family: 'Georgia', 'Times New Roman', serif;
+      background: linear-gradient(to bottom, #e8f5e9 0%, #c8e6c9 100%);
+      color: #1b5e20;
+      overflow-y: auto;
+      scroll-behavior: smooth;
+    }
+
+    *, *::before, *::after {
+      box-sizing: inherit;
+    }
+
+    .header {
+      background: linear-gradient(135deg, #2e7d32 0%, #1b5e20 100%);
+      padding: 3rem 3rem;
+      text-align: center;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+    }
+
+    .header-title {
+      font-size: 3.5rem;
+      color: #ffffff;
+      margin: 0 0 1rem 0;
+      text-shadow: 3px 3px 6px rgba(0,0,0,0.4);
+      letter-spacing: 3px;
+      font-weight: bold;
+    }
+
+    .header-subtitle {
+      font-size: 1.3rem;
+      color: #a5d6a7;
+      margin: 0;
+      font-style: italic;
+    }
+
+    .nav-bar {
+      position: sticky;
+      top: 0;
+      background: rgba(255, 255, 255, 0.98);
+      padding: 1rem 2rem;
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+      z-index: 100;
+      border-bottom: 4px solid #2e7d32;
+    }
+
+    .nav-button {
+      background: linear-gradient(135deg, #43a047 0%, #2e7d32 100%);
+      color: white;
+      border: none;
+      padding: 0.7rem 1.3rem;
+      font-size: 1rem;
+      font-weight: 600;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      box-shadow: 0 3px 6px rgba(0,0,0,0.2);
+      font-family: 'Georgia', 'Times New Roman', serif;
+    }
+
+    .nav-button:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 5px 10px rgba(0,0,0,0.3);
+      background: linear-gradient(135deg, #2e7d32 0%, #1b5e20 100%);
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 3rem 2rem;
+    }
+
+    .intro-section {
+      background: #ffffff;
+      border-radius: 15px;
+      padding: 3rem;
+      margin-bottom: 3rem;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+      border-left: 8px solid #43a047;
+    }
+
+    .section-heading {
+      font-size: 2.5rem;
+      color: #1b5e20;
+      margin: 0 0 1.5rem 0;
+      font-weight: bold;
+      text-align: center;
+    }
+
+    .section-text {
+      font-size: 1.2rem;
+      line-height: 1.8;
+      color: #2e7d32;
+      margin: 0 0 1.5rem 0;
+      text-align: justify;
+    }
+
+    .content-section {
+      background: #ffffff;
+      border-radius: 15px;
+      padding: 3rem;
+      margin-bottom: 3rem;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+    }
+
+    .section-icon {
+      font-size: 3rem;
+      text-align: center;
+      margin-bottom: 1rem;
+    }
+
+    .info-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 2rem;
+      margin: 2rem 0;
+    }
+
+    .info-card {
+      background: linear-gradient(to bottom right, #f1f8e9 0%, #dcedc8 100%);
+      border-radius: 12px;
+      padding: 2rem;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+      border-left: 5px solid #689f38;
+      transition: transform 0.3s ease;
+    }
+
+    .info-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 6px 16px rgba(0,0,0,0.15);
+    }
+
+    .info-card h3 {
+      font-size: 1.5rem;
+      color: #33691e;
+      margin: 0 0 1rem 0;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .info-card p {
+      font-size: 1.05rem;
+      line-height: 1.7;
+      color: #558b2f;
+      margin: 0;
+    }
+
+    .facts-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 2rem;
+      margin: 2rem 0;
+    }
+
+    .fact-card {
+      background: #ffffff;
+      border-radius: 12px;
+      padding: 2rem;
+      box-shadow: 0 6px 15px rgba(0,0,0,0.1);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      border: 3px solid;
+      text-align: center;
+    }
+
+    .fact-card:nth-child(1) { border-color: #ef5350; }
+    .fact-card:nth-child(2) { border-color: #42a5f5; }
+    .fact-card:nth-child(3) { border-color: #ab47bc; }
+    .fact-card:nth-child(4) { border-color: #ffa726; }
+    .fact-card:nth-child(5) { border-color: #26a69a; }
+    .fact-card:nth-child(6) { border-color: #ec407a; }
+
+    .fact-card:hover {
+      transform: scale(1.05);
+      box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+    }
+
+    .fact-emoji {
+      font-size: 3rem;
+      margin-bottom: 1rem;
+      display: block;
+    }
+
+    .fact-title {
+      font-size: 1.4rem;
+      font-weight: bold;
+      margin: 0 0 1rem 0;
+      color: #1b5e20;
+    }
+
+    .fact-description {
+      font-size: 1.05rem;
+      line-height: 1.6;
+      margin: 0;
+      color: #424242;
+    }
+
+    .layers-section {
+      background: linear-gradient(to bottom, #ffffff 0%, #f1f8e9 100%);
+      border-radius: 15px;
+      padding: 3rem;
+      margin-bottom: 3rem;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+    }
+
+    .layer {
+      display: flex;
+      align-items: flex-start;
+      gap: 2rem;
+      padding: 2rem;
+      margin-bottom: 1.5rem;
+      border-radius: 12px;
+      transition: transform 0.3s ease;
+    }
+
+    .layer:hover {
+      transform: translateX(10px);
+    }
+
+    .emergent-layer {
+      background: linear-gradient(to right, #fff9c4, #fff59d);
+      border-left: 6px solid #f9a825;
+    }
+
+    .canopy-layer {
+      background: linear-gradient(to right, #c8e6c9, #a5d6a7);
+      border-left: 6px solid #43a047;
+    }
+
+    .understory-layer {
+      background: linear-gradient(to right, #b3e5fc, #81d4fa);
+      border-left: 6px solid #039be5;
+    }
+
+    .forest-floor-layer {
+      background: linear-gradient(to right, #d7ccc8, #bcaaa4);
+      border-left: 6px solid #6d4c41;
+    }
+
+    .layer-number {
+      font-size: 4rem;
+      font-weight: bold;
+      color: rgba(0,0,0,0.15);
+      min-width: 80px;
+      text-align: center;
+    }
+
+    .layer-content {
+      flex: 1;
+    }
+
+    .layer-title {
+      font-size: 1.8rem;
+      margin: 0 0 0.8rem 0;
+      color: #1b5e20;
+      font-weight: bold;
+    }
+
+    .layer-description {
+      font-size: 1.1rem;
+      line-height: 1.7;
+      margin: 0;
+      color: #424242;
+    }
+
+    .threats-section {
+      background: linear-gradient(135deg, #ffebee 0%, #ffcdd2 100%);
+      border-radius: 15px;
+      padding: 3rem;
+      margin-bottom: 3rem;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+      border: 3px solid #e53935;
+    }
+
+    .help-section {
+      background: linear-gradient(135deg, #e3f2fd 0%, #bbdefb 100%);
+      border-radius: 15px;
+      padding: 3rem;
+      margin-bottom: 3rem;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+      border: 3px solid #1e88e5;
+    }
+
+    .help-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 1.5rem;
+      margin-top: 2rem;
+    }
+
+    .help-card {
+      background: #ffffff;
+      border-radius: 10px;
+      padding: 1.5rem;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+      text-align: center;
+    }
+
+    .help-card-icon {
+      font-size: 2.5rem;
+      margin-bottom: 0.8rem;
+    }
+
+    .help-card-title {
+      font-size: 1.2rem;
+      font-weight: bold;
+      color: #1565c0;
+      margin: 0 0 0.5rem 0;
+    }
+
+    .help-card-text {
+      font-size: 1rem;
+      line-height: 1.5;
+      color: #424242;
+      margin: 0;
+    }
+
+    .statistics-section {
+      background: linear-gradient(135deg, #fff3e0 0%, #ffe0b2 100%);
+      border-radius: 15px;
+      padding: 3rem;
+      margin-bottom: 3rem;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+    }
+
+    .stat-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 2rem;
+      margin-top: 2rem;
+    }
+
+    .stat-box {
+      text-align: center;
+      padding: 2rem;
+      background: #ffffff;
+      border-radius: 12px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    }
+
+    .stat-number {
+      font-size: 3rem;
+      font-weight: bold;
+      color: #e65100;
+      margin: 0 0 0.5rem 0;
+    }
+
+    .stat-label {
+      font-size: 1.1rem;
+      color: #424242;
+      margin: 0;
+    }
+
+    /* Quiz Styles */
+    .quiz-section {
+      background: linear-gradient(135deg, #e1f5fe 0%, #b3e5fc 100%);
+      border-radius: 15px;
+      padding: 3rem;
+      margin-bottom: 3rem;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+      border: 3px solid #0288d1;
+    }
+
+    .quiz-intro {
+      text-align: center;
+      margin-bottom: 2rem;
+    }
+
+    .start-quiz-button {
+      background: linear-gradient(135deg, #0288d1 0%, #0277bd 100%);
+      color: white;
+      border: none;
+      padding: 1.2rem 3rem;
+      font-size: 1.3rem;
+      font-weight: 600;
+      border-radius: 30px;
+      cursor: pointer;
+      box-shadow: 0 4px 15px rgba(2, 136, 209, 0.4);
+      transition: all 0.3s ease;
+      font-family: 'Georgia', 'Times New Roman', serif;
+    }
+
+    .start-quiz-button:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(2, 136, 209, 0.5);
+    }
+
+    .quiz-container {
+      background: #ffffff;
+      border-radius: 12px;
+      padding: 2.5rem;
+      margin-top: 2rem;
+    }
+
+    .question-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1.5rem;
+      padding-bottom: 1rem;
+      border-bottom: 2px solid #e0e0e0;
+    }
+
+    .question-number {
+      font-size: 1.1rem;
+      color: #0288d1;
+      font-weight: 600;
+    }
+
+    .question-text {
+      font-size: 1.4rem;
+      color: #1b5e20;
+      margin: 0 0 1.5rem 0;
+      font-weight: 600;
+      line-height: 1.5;
+    }
+
+    .quiz-options {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+      margin: 1.5rem 0;
+    }
+
+    .quiz-option {
+      background: #f5f5f5;
+      border: 3px solid #e0e0e0;
+      border-radius: 10px;
+      padding: 1.2rem;
+      font-size: 1.05rem;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .quiz-option:hover {
+      background: #e3f2fd;
+      border-color: #42a5f5;
+      transform: translateX(5px);
+    }
+
+    .quiz-option.selected {
+      background: #bbdefb;
+      border-color: #1976d2;
+    }
+
+    .quiz-option.correct {
+      background: #c8e6c9;
+      border-color: #43a047;
+    }
+
+    .quiz-option.incorrect {
+      background: #ffcdd2;
+      border-color: #e53935;
+    }
+
+    .option-letter {
+      background: #0288d1;
+      color: white;
+      width: 35px;
+      height: 35px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: bold;
+      flex-shrink: 0;
+    }
+
+    .quiz-feedback {
+      margin-top: 1.5rem;
+      padding: 1.5rem;
+      border-radius: 10px;
+      font-size: 1.05rem;
+      line-height: 1.6;
+      display: none;
+    }
+
+    .quiz-feedback.show {
+      display: block;
+    }
+
+    .quiz-feedback.correct {
+      background: #c8e6c9;
+      color: #1b5e20;
+      border-left: 5px solid #43a047;
+    }
+
+    .quiz-feedback.incorrect {
+      background: #ffcdd2;
+      color: #c62828;
+      border-left: 5px solid #e53935;
+    }
+
+    .quiz-buttons {
+      display: flex;
+      justify-content: space-between;
+      gap: 1rem;
+      margin-top: 2rem;
+    }
+
+    .quiz-nav-button {
+      background: linear-gradient(135deg, #0288d1 0%, #0277bd 100%);
+      color: white;
+      border: none;
+      padding: 0.9rem 2rem;
+      font-size: 1rem;
+      font-weight: 600;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      font-family: 'Georgia', 'Times New Roman', serif;
+    }
+
+    .quiz-nav-button:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px rgba(2, 136, 209, 0.4);
+    }
+
+    .quiz-nav-button:disabled {
+      background: #bdbdbd;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    .quiz-results {
+      background: #ffffff;
+      border-radius: 12px;
+      padding: 3rem;
+      text-align: center;
+    }
+
+    .results-score {
+      font-size: 4rem;
+      font-weight: bold;
+      color: #0288d1;
+      margin: 1rem 0;
+    }
+
+    .results-message {
+      font-size: 1.5rem;
+      color: #1b5e20;
+      margin: 1rem 0 2rem 0;
+    }
+
+    .results-breakdown {
+      background: #f5f5f5;
+      border-radius: 10px;
+      padding: 2rem;
+      margin: 2rem 0;
+      text-align: left;
+    }
+
+    .result-item {
+      display: flex;
+      justify-content: space-between;
+      padding: 1rem;
+      border-bottom: 1px solid #e0e0e0;
+    }
+
+    .result-item:last-child {
+      border-bottom: none;
+    }
+
+    @media (max-width: 768px) {
+      .header-title {
+        font-size: 2.5rem;
+      }
+
+      .section-heading {
+        font-size: 2rem;
+      }
+
+      .layer {
+        flex-direction: column;
+        text-align: center;
+      }
+
+      .layer-number {
+        font-size: 3rem;
+      }
+
+      .container {
+        padding: 2rem 1rem;
+      }
+
+      .intro-section, .content-section, .layers-section, .threats-section, .help-section, .statistics-section, .quiz-section {
+        padding: 2rem;
+      }
+
+      .quiz-buttons {
+        flex-direction: column;
+      }
+    }
+  </style>
+  <style>@view-transition { navigation: auto; }</style>
+  <script src="/_sdk/data_sdk.js" type="text/javascript"></script>
+  <script src="https://cdn.tailwindcss.com" type="text/javascript"></script>
+ </head>
+ <body>
+  <header class="header">
+   <h1 class="header-title" id="page-title">🌳 ALL ABOUT RAINFORESTS 🌳</h1>
+   <p class="header-subtitle">Explore the World's Most Amazing Ecosystems</p>
+  </header>
+  <nav class="nav-bar"><button class="nav-button" onclick="document.getElementById('intro-section').scrollIntoView({behavior: 'smooth'})">📖 Introduction</button> <button class="nav-button" onclick="document.getElementById('facts-section').scrollIntoView({behavior: 'smooth'})">💡 Key Facts</button> <button class="nav-button" onclick="document.getElementById('layers-section').scrollIntoView({behavior: 'smooth'})">🌲 Layers</button> <button class="nav-button" onclick="document.getElementById('why-matter-section').scrollIntoView({behavior: 'smooth'})">🌍 Why They Matter</button> <button class="nav-button" onclick="document.getElementById('threats-section').scrollIntoView({behavior: 'smooth'})">⚠️ Threats</button> <button class="nav-button" onclick="document.getElementById('help-section').scrollIntoView({behavior: 'smooth'})">💚 How to Help</button> <button class="nav-button" onclick="document.getElementById('quiz-section').scrollIntoView({behavior: 'smooth'})">🎯 Take Quiz</button>
+  </nav>
+  <main class="container"><!-- Introduction Section -->
+   <section id="intro-section" class="intro-section">
+    <div class="section-icon">
+     🌴
+    </div>
+    <h2 class="section-heading" id="intro-heading">What Are Rainforests?</h2>
+    <p class="section-text" id="intro-text">Rainforests are dense forests characterized by high rainfall, receiving between 80 to 400 inches of rain per year. These incredible ecosystems cover only 6% of Earth's surface but contain more than half of the world's plant and animal species. Found primarily near the equator, rainforests maintain warm temperatures year-round and create their own weather patterns through evapotranspiration. The Amazon Rainforest in South America is the largest, spanning nine countries, while other major rainforests exist in Central Africa, Southeast Asia, and Central America.</p>
+    <p class="section-text">Rainforests are divided into tropical and temperate varieties. Tropical rainforests, located near the equator, are the most biodiverse terrestrial ecosystems on Earth. They're characterized by tall trees forming a dense canopy, high humidity, and constant warm temperatures. These ancient forests have existed for millions of years, allowing species to evolve in remarkable ways that are found nowhere else on the planet.</p>
+   </section><!-- Key Facts Grid -->
+   <section id="facts-section" class="content-section">
+    <div class="section-icon">
+     🌟
+    </div>
+    <h2 class="section-heading">Amazing Rainforest Facts</h2>
+    <div class="facts-grid">
+     <article class="fact-card"><span class="fact-emoji">🫁</span>
+      <h3 class="fact-title">Oxygen Production</h3>
+      <p class="fact-description">Rainforests produce approximately 20% of Earth's oxygen through photosynthesis, earning them the nickname "lungs of the Earth"</p>
+     </article>
+     <article class="fact-card"><span class="fact-emoji">🦋</span>
+      <h3 class="fact-title">Biodiversity Hotspot</h3>
+      <p class="fact-description">Over 50% of all plant and animal species on Earth live in rainforests, including 2.5 million insect species</p>
+     </article>
+     <article class="fact-card"><span class="fact-emoji">💊</span>
+      <h3 class="fact-title">Medicine Source</h3>
+      <p class="fact-description">25% of modern medicines are derived from rainforest plants, with thousands more potential cures yet to be discovered</p>
+     </article>
+     <article class="fact-card"><span class="fact-emoji">🌧️</span>
+      <h3 class="fact-title">Rain Makers</h3>
+      <p class="fact-description">Rainforests create their own weather through transpiration, releasing water vapor that forms clouds and rain</p>
+     </article>
+     <article class="fact-card"><span class="fact-emoji">🌱</span>
+      <h3 class="fact-title">Ancient Forests</h3>
+      <p class="fact-description">Some rainforests are over 100 million years old, making them the oldest living ecosystems on Earth</p>
+     </article>
+     <article class="fact-card"><span class="fact-emoji">🍫</span>
+      <h3 class="fact-title">Food Origins</h3>
+      <p class="fact-description">Chocolate, coffee, bananas, vanilla, sugar, and countless other foods originated in rainforests</p>
+     </article>
+    </div>
+   </section><!-- Layers Section -->
+   <section id="layers-section" class="layers-section">
+    <div class="section-icon">
+     🌲
+    </div>
+    <h2 class="section-heading">The Four Layers of the Rainforest</h2>
+    <p class="section-text" style="text-align: center;">Rainforests are structured in distinct vertical layers, each with unique characteristics and inhabitants.</p>
+    <div class="layer emergent-layer">
+     <div class="layer-number">
+      4
+     </div>
+     <div class="layer-content">
+      <h3 class="layer-title">🦅 Emergent Layer</h3>
+      <p class="layer-description">The emergent layer consists of the tallest trees that break through the canopy, reaching heights of 45-55 meters (150-180 feet). These giants receive the most sunlight but also face harsh winds and temperature fluctuations. This layer is home to eagles, bats, butterflies, and monkeys. Birds of prey use these towering trees as lookout points to spot food below.</p>
+     </div>
+    </div>
+    <div class="layer canopy-layer">
+     <div class="layer-number">
+      3
+     </div>
+     <div class="layer-content">
+      <h3 class="layer-title">🦜 Canopy Layer</h3>
+      <p class="layer-description">The canopy forms a dense roof 20-40 meters above the ground, blocking most sunlight from reaching below. This is the most biodiverse layer, home to over 50% of all rainforest species including monkeys, sloths, toucans, parrots, tree frogs, and countless insects. Many animals spend their entire lives here without ever touching the ground. The canopy also produces most of the rainforest's fruits and flowers.</p>
+     </div>
+    </div>
+    <div class="layer understory-layer">
+     <div class="layer-number">
+      2
+     </div>
+     <div class="layer-content">
+      <h3 class="layer-title">🐍 Understory Layer</h3>
+      <p class="layer-description">The understory receives only 2-5% of sunlight, creating a dark, humid environment. Small trees, shrubs, and young plants adapted to low light conditions thrive here. Jaguars, leopards, snakes, lizards, and frogs hunt in this layer. Many plants have large leaves to capture what little light filters through. This layer also contains many medicinal plants used by indigenous peoples.</p>
+     </div>
+    </div>
+    <div class="layer forest-floor-layer">
+     <div class="layer-number">
+      1
+     </div>
+     <div class="layer-content">
+      <h3 class="layer-title">🐜 Forest Floor</h3>
+      <p class="layer-description">The forest floor is dark, humid, and covered with decomposing plant matter. Only 2% of sunlight reaches this level. Decomposers like fungi, bacteria, termites, and ants break down dead organic material, returning nutrients to the soil. Despite the darkness, large animals like tapirs, gorillas, and elephants roam here. The shallow soil is surprisingly nutrient-poor because nutrients are quickly absorbed by plants.</p>
+     </div>
+    </div>
+   </section><!-- Why Rainforests Matter -->
+   <section id="why-matter-section" class="content-section">
+    <div class="section-icon">
+     🌍
+    </div>
+    <h2 class="section-heading" id="why-matter-heading">Why Rainforests Matter</h2>
+    <p class="section-text" id="why-matter-text">Rainforests play a crucial role in regulating Earth's climate and supporting life on our planet. They absorb massive amounts of carbon dioxide during photosynthesis, helping to reduce greenhouse gases that contribute to global warming. Through evapotranspiration, rainforests influence rainfall patterns across the globe, affecting agriculture and water supplies far beyond their borders.</p>
+    <div class="info-grid">
+     <div class="info-card">
+      <h3>🌡️ Climate Regulation</h3>
+      <p>Rainforests regulate global temperatures by absorbing solar radiation and storing carbon. The Amazon alone stores 150-200 billion tons of carbon.</p>
+     </div>
+     <div class="info-card">
+      <h3>💧 Water Cycle</h3>
+      <p>Trees release water vapor through transpiration, forming clouds that distribute rain globally. Rainforests create 30% of the world's freshwater.</p>
+     </div>
+     <div class="info-card">
+      <h3>🧬 Genetic Resources</h3>
+      <p>Rainforests contain countless species with unique genetic traits that could provide solutions to future medical, agricultural, and environmental challenges.</p>
+     </div>
+     <div class="info-card">
+      <h3>🏘️ Indigenous Homes</h3>
+      <p>Over 50 million indigenous people call rainforests home. These communities possess invaluable traditional knowledge about sustainable forest management.</p>
+     </div>
+    </div>
+   </section><!-- Statistics Section -->
+   <section class="statistics-section">
+    <div class="section-icon">
+     📊
+    </div>
+    <h2 class="section-heading">Rainforest by Numbers</h2>
+    <div class="stat-grid">
+     <div class="stat-box">
+      <div class="stat-number">
+       2%
+      </div>
+      <p class="stat-label">of Earth's surface (6% of land)</p>
+     </div>
+     <div class="stat-box">
+      <div class="stat-number">
+       50%+
+      </div>
+      <p class="stat-label">of terrestrial species</p>
+     </div>
+     <div class="stat-box">
+      <div class="stat-number">
+       28%
+      </div>
+      <p class="stat-label">of oxygen turnover</p>
+     </div>
+     <div class="stat-box">
+      <div class="stat-number">
+       80-400
+      </div>
+      <p class="stat-label">inches of rain yearly</p>
+     </div>
+    </div>
+   </section><!-- Threats Section -->
+   <section id="threats-section" class="threats-section">
+    <div class="section-icon">
+     ⚠️
+    </div>
+    <h2 class="section-heading" id="threats-heading">Threats to Rainforests</h2>
+    <p class="section-text" id="threats-text">Rainforests face severe threats from human activities. Deforestation for agriculture, logging, and mining destroys approximately 18 million acres of rainforest annually—equivalent to 27 soccer fields every minute. Between 1990 and 2020, the world lost 178 million hectares of forest. Cattle ranching accounts for 80% of deforestation in the Amazon. Climate change creates additional stress through droughts and increased fire risk. When forests burn, they release stored carbon, accelerating global warming in a dangerous feedback loop.</p>
+    <p class="section-text">Other threats include illegal wildlife trade, infrastructure development, and palm oil plantations. The conversion of rainforests to agricultural land often leads to soil degradation, making it difficult for forests to regenerate naturally. Indigenous communities who have sustainably managed these forests for centuries are being displaced, losing their cultural heritage and the world losing their environmental knowledge.</p>
+   </section><!-- How to Help Section -->
+   <section id="help-section" class="help-section">
+    <div class="section-icon">
+     💚
+    </div>
+    <h2 class="section-heading" id="help-heading">How You Can Help Protect Rainforests</h2>
+    <p class="section-text">Everyone can make a difference in protecting rainforests, no matter where they live. Small changes in our daily choices can have a big impact when millions of people take action together.</p>
+    <div class="help-grid">
+     <div class="help-card">
+      <div class="help-card-icon">
+       🛒
+      </div>
+      <h3 class="help-card-title">Smart Shopping</h3>
+      <p class="help-card-text">Choose products with sustainable certifications. Avoid products containing unsustainable palm oil.</p>
+     </div>
+     <div class="help-card">
+      <div class="help-card-icon">
+       🌳
+      </div>
+      <h3 class="help-card-title">Support Conservation</h3>
+      <p class="help-card-text">Donate to or volunteer with organizations working to protect rainforests and indigenous rights.</p>
+     </div>
+     <div class="help-card">
+      <div class="help-card-icon">
+       🥩
+      </div>
+      <h3 class="help-card-title">Reduce Meat Consumption</h3>
+      <p class="help-card-text">Eat less beef, as cattle ranching is the leading cause of rainforest destruction.</p>
+     </div>
+     <div class="help-card">
+      <div class="help-card-icon">
+       📢
+      </div>
+      <h3 class="help-card-title">Spread Awareness</h3>
+      <p class="help-card-text">Educate others about rainforest importance and share information on social media.</p>
+     </div>
+     <div class="help-card">
+      <div class="help-card-icon">
+       ♻️
+      </div>
+      <h3 class="help-card-title">Reduce Paper Use</h3>
+      <p class="help-card-text">Use recycled paper products and go digital when possible to reduce demand for logging.</p>
+     </div>
+     <div class="help-card">
+      <div class="help-card-icon">
+       🌱
+      </div>
+      <h3 class="help-card-title">Plant Trees</h3>
+      <p class="help-card-text">Participate in local tree-planting initiatives and support global reforestation projects.</p>
+     </div>
+    </div>
+   </section><!-- Quiz Section -->
+   <section id="quiz-section" class="quiz-section">
+    <div class="section-icon">
+     🎯
+    </div>
+    <h2 class="section-heading">Test Your Knowledge!</h2>
+    <div id="quiz-intro" class="quiz-intro">
+     <p class="section-text" style="text-align: center;">Think you've learned everything about rainforests? Take this quiz to test your knowledge! All the answers can be found in the information above.</p><button class="start-quiz-button" onclick="startQuiz()">Start Quiz</button>
+    </div>
+    <div id="quiz-content" class="quiz-container" style="display: none;">
+     <div class="question-header"><span class="question-number" id="question-counter">Question 1 of 10</span> <span class="question-number" id="score-display">Score: 0/0</span>
+     </div>
+     <h3 class="question-text" id="question-text"></h3>
+     <div class="quiz-options" id="quiz-options"></div>
+     <div class="quiz-feedback" id="quiz-feedback"></div>
+     <div class="quiz-buttons"><button class="quiz-nav-button" id="prev-button" onclick="previousQuestion()" disabled>← Previous</button> <button class="quiz-nav-button" id="next-button" onclick="nextQuestion()" style="display: none;">Next →</button> <button class="quiz-nav-button" id="submit-button" onclick="submitAnswer()" style="margin-left: auto;">Submit Answer</button>
+     </div>
+    </div>
+    <div id="quiz-results" class="quiz-results" style="display: none;">
+     <h2>🎉 Quiz Complete!</h2>
+     <div class="results-score" id="final-score"></div>
+     <p class="results-message" id="results-message"></p>
+     <div class="results-breakdown" id="results-breakdown"></div><button class="start-quiz-button" onclick="startQuiz()">Try Again</button>
+    </div>
+   </section><!-- Footer -->
+   <footer style="text-align: center; padding: 2rem; margin-top: 2rem; color: #1b5e20; font-size: 1.1rem; font-style: italic;">
+    Made by Pat 🌿
+   </footer>
+  </main>
+  <script>
+    const quizData = [
+      {
+        question: "What percentage of Earth's land surface do rainforests cover?",
+        options: ["2%", "6%", "15%", "25%"],
+        correct: 1,
+        explanation: "Rainforests cover approximately 6% of Earth's land surface (or about 2% of the entire planet's surface). Despite this small area, they contain over half of the world's species!"
+      },
+      {
+        question: "How many distinct layers does a rainforest have?",
+        options: ["2 layers", "3 layers", "4 layers", "5 layers"],
+        correct: 2,
+        explanation: "Rainforests have 4 layers: Forest Floor, Understory, Canopy, and Emergent Layer. Each layer has unique plants and animals adapted to its conditions."
+      },
+      {
+        question: "Which layer of the rainforest contains the most biodiversity?",
+        options: ["Forest Floor", "Understory", "Canopy", "Emergent Layer"],
+        correct: 2,
+        explanation: "The Canopy layer is home to over 50% of all rainforest species. This dense roof provides abundant food and shelter, and is bathed in sunlight."
+      },
+      {
+        question: "How much sunlight reaches the rainforest floor?",
+        options: ["2%", "10%", "25%", "50%"],
+        correct: 0,
+        explanation: "Only about 2% of sunlight penetrates through the dense canopy to reach the forest floor, creating a dark and humid environment."
+      },
+      {
+        question: "What percentage of modern medicines are derived from rainforest plants?",
+        options: ["5%", "10%", "25%", "50%"],
+        correct: 2,
+        explanation: "Approximately 25% of modern medicines come from rainforest plants, including treatments for cancer, malaria, and heart disease!"
+      },
+      {
+        question: "What is the primary role of rainforests in regulating Earth's climate?",
+        options: ["Producing rain", "Absorbing CO2 and producing oxygen", "Creating wind patterns", "Cooling ocean currents"],
+        correct: 1,
+        explanation: "Rainforests absorb large amounts of carbon dioxide and produce oxygen, earning them the nickname 'lungs of the Earth.' They help regulate global climate patterns."
+      },
+      {
+        question: "Which is the largest rainforest in the world?",
+        options: ["Congo Rainforest", "Amazon Rainforest", "Southeast Asian Rainforests", "Madagascar Rainforest"],
+        correct: 1,
+        explanation: "The Amazon Rainforest is the largest, spanning 9 South American countries and covering about 5.5 million square kilometers!"
+      },
+      {
+        question: "What percentage of all terrestrial species live in rainforests?",
+        options: ["10%", "25%", "40%", "50% or more"],
+        correct: 3,
+        explanation: "Despite covering only 6% of land, rainforests are home to 50% or more of all terrestrial plant and animal species on Earth!"
+      },
+      {
+        question: "What is the main cause of rainforest destruction?",
+        options: ["Natural disasters", "Climate change", "Deforestation for agriculture", "Urban development"],
+        correct: 2,
+        explanation: "Deforestation for agriculture, particularly cattle ranching (80% of Amazon deforestation), is the main cause of rainforest destruction."
+      },
+      {
+        question: "How much rainfall do tropical rainforests typically receive per year?",
+        options: ["20-50 inches", "80-400 inches", "500-700 inches", "Over 1000 inches"],
+        correct: 1,
+        explanation: "Tropical rainforests receive 80 to 400 inches of rain per year. This consistent heavy rainfall creates the lush, dense vegetation."
+      }
+    ];
+
+    let currentQuestion = 0;
+    let score = 0;
+    let userAnswers = [];
+    let answered = false;
+
+    function startQuiz() {
+      currentQuestion = 0;
+      score = 0;
+      userAnswers = [];
+      answered = false;
+
+      document.getElementById('quiz-intro').style.display = 'none';
+      document.getElementById('quiz-results').style.display = 'none';
+      document.getElementById('quiz-content').style.display = 'block';
+
+      loadQuestion();
+    }
+
+    function loadQuestion() {
+      answered = false;
+      const question = quizData[currentQuestion];
+      
+      document.getElementById('question-counter').textContent = `Question ${currentQuestion + 1} of ${quizData.length}`;
+      document.getElementById('score-display').textContent = `Score: ${score}/${Math.max(currentQuestion, userAnswers.length)}`;
+      document.getElementById('question-text').textContent = question.question;
+
+      const optionsContainer = document.getElementById('quiz-options');
+      optionsContainer.innerHTML = '';
+
+      const letters = ['A', 'B', 'C', 'D'];
+      question.options.forEach((option, index) => {
+        const optionDiv = document.createElement('div');
+        optionDiv.className = 'quiz-option';
+        optionDiv.onclick = () => selectOption(index);
+        optionDiv.innerHTML = `
+          <span class="option-letter">${letters[index]}</span>
+          <span>${option}</span>
+        `;
+        optionDiv.dataset.index = index;
+        optionsContainer.appendChild(optionDiv);
+      });
+
+      const feedback = document.getElementById('quiz-feedback');
+      feedback.className = 'quiz-feedback';
+      feedback.textContent = '';
+      
+      document.getElementById('prev-button').disabled = currentQuestion === 0;
+      document.getElementById('next-button').style.display = 'none';
+      document.getElementById('submit-button').style.display = 'block';
+      
+      const existingFinishButton = document.querySelector('.quiz-buttons button[onclick="showResults"]');
+      if (existingFinishButton) {
+        existingFinishButton.remove();
+      }
+    }
+
+    function selectOption(index) {
+      if (answered) return;
+
+      document.querySelectorAll('.quiz-option').forEach(opt => opt.classList.remove('selected'));
+      document.querySelector(`.quiz-option[data-index="${index}"]`).classList.add('selected');
+    }
+
+    function submitAnswer() {
+      if (answered) return;
+
+      const selected = document.querySelector('.quiz-option.selected');
+      if (!selected) {
+        const feedback = document.getElementById('quiz-feedback');
+        feedback.className = 'quiz-feedback show incorrect';
+        feedback.textContent = '⚠️ Please select an answer before submitting!';
+        return;
+      }
+
+      answered = true;
+      const selectedIndex = parseInt(selected.dataset.index);
+      const question = quizData[currentQuestion];
+      const isCorrect = selectedIndex === question.correct;
+
+      userAnswers.push({
+        question: question.question,
+        selected: selectedIndex,
+        correct: question.correct,
+        isCorrect: isCorrect
+      });
+
+      if (isCorrect) {
+        score++;
+        selected.classList.add('correct');
+        const feedback = document.getElementById('quiz-feedback');
+        feedback.className = 'quiz-feedback show correct';
+        feedback.textContent = `✅ Correct! ${question.explanation}`;
+      } else {
+        selected.classList.add('incorrect');
+        document.querySelector(`.quiz-option[data-index="${question.correct}"]`).classList.add('correct');
+        const feedback = document.getElementById('quiz-feedback');
+        feedback.className = 'quiz-feedback show incorrect';
+        feedback.textContent = `❌ Incorrect. ${question.explanation}`;
+      }
+
+      document.getElementById('submit-button').style.display = 'none';
+      
+      if (currentQuestion < quizData.length - 1) {
+        document.getElementById('next-button').style.display = 'block';
+      } else {
+        const finishButton = document.createElement('button');
+        finishButton.className = 'quiz-nav-button';
+        finishButton.textContent = 'See Results →';
+        finishButton.onclick = showResults;
+        finishButton.style.marginLeft = 'auto';
+        document.querySelector('.quiz-buttons').appendChild(finishButton);
+      }
+    }
+
+    function nextQuestion() {
+      if (currentQuestion < quizData.length - 1) {
+        currentQuestion++;
+        loadQuestion();
+      }
+    }
+
+    function previousQuestion() {
+      if (currentQuestion > 0) {
+        currentQuestion--;
+        loadQuestion();
+      }
+    }
+
+    function showResults() {
+      document.getElementById('quiz-content').style.display = 'none';
+      document.getElementById('quiz-results').style.display = 'block';
+
+      const percentage = Math.round((score / quizData.length) * 100);
+      document.getElementById('final-score').textContent = `${score}/${quizData.length} (${percentage}%)`;
+
+      let message = '';
+      if (percentage >= 90) {
+        message = '🌟 Outstanding! You\'re a rainforest expert!';
+      } else if (percentage >= 70) {
+        message = '🎉 Great job! You know your rainforests well!';
+      } else if (percentage >= 50) {
+        message = '👍 Good effort! Review the information above to learn more.';
+      } else {
+        message = '📚 Keep studying! Scroll up to read more about rainforests.';
+      }
+      document.getElementById('results-message').textContent = message;
+
+      const breakdown = document.getElementById('results-breakdown');
+      breakdown.innerHTML = '<h3 style="margin-top: 0; color: #1b5e20;">Question Breakdown:</h3>';
+      
+      userAnswers.forEach((answer, index) => {
+        const item = document.createElement('div');
+        item.className = 'result-item';
+        item.innerHTML = `
+          <span><strong>Q${index + 1}:</strong> ${answer.question.substring(0, 50)}...</span>
+          <span style="font-weight: bold; color: ${answer.isCorrect ? '#43a047' : '#e53935'}">
+            ${answer.isCorrect ? '✓ Correct' : '✗ Wrong'}
+          </span>
+        `;
+        breakdown.appendChild(item);
+      });
+    }
+
+    const defaultConfig = {
+      background_color: "#e8f5e9",
+      header_color: "#2e7d32",
+      section_background: "#ffffff",
+      text_color: "#1b5e20",
+      accent_color: "#43a047",
+      font_family: "Georgia",
+      font_size: 16,
+      page_title: "🌳 ALL ABOUT RAINFORESTS 🌳",
+      intro_heading: "What Are Rainforests?",
+      intro_text: "Rainforests are dense forests characterized by high rainfall, receiving between 80 to 400 inches of rain per year. These incredible ecosystems cover only 6% of Earth's surface but contain more than half of the world's plant and animal species. Found primarily near the equator, rainforests maintain warm temperatures year-round and create their own weather patterns through evapotranspiration. The Amazon Rainforest in South America is the largest, spanning nine countries, while other major rainforests exist in Central Africa, Southeast Asia, and Central America.",
+      why_matter_heading: "Why Rainforests Matter",
+      why_matter_text: "Rainforests play a crucial role in regulating Earth's climate and supporting life on our planet. They absorb massive amounts of carbon dioxide during photosynthesis, helping to reduce greenhouse gases that contribute to global warming. Through evapotranspiration, rainforests influence rainfall patterns across the globe, affecting agriculture and water supplies far beyond their borders.",
+      threats_heading: "Threats to Rainforests",
+      threats_text: "Rainforests face severe threats from human activities. Deforestation for agriculture, logging, and mining destroys approximately 18 million acres of rainforest annually—equivalent to 27 soccer fields every minute. Between 1990 and 2020, the world lost 178 million hectares of forest. Cattle ranching accounts for 80% of deforestation in the Amazon. Climate change creates additional stress through droughts and increased fire risk. When forests burn, they release stored carbon, accelerating global warming in a dangerous feedback loop.",
+      help_heading: "How You Can Help Protect Rainforests"
+    };
+
+    async function onConfigChange(config) {
+      const customFont = config.font_family || defaultConfig.font_family;
+      const baseFontStack = 'Georgia, Times New Roman, serif';
+      const baseSize = config.font_size || defaultConfig.font_size;
+      
+      document.body.style.fontFamily = `${customFont}, ${baseFontStack}`;
+      document.body.style.background = `linear-gradient(to bottom, ${config.background_color || defaultConfig.background_color} 0%, #c8e6c9 100%)`;
+
+      const header = document.querySelector('.header');
+      header.style.background = `linear-gradient(135deg, ${config.header_color || defaultConfig.header_color} 0%, #1b5e20 100%)`;
+
+      const pageTitle = document.getElementById('page-title');
+      pageTitle.textContent = config.page_title || defaultConfig.page_title;
+      pageTitle.style.fontSize = `${baseSize * 2.2}px`;
+
+      const introHeading = document.getElementById('intro-heading');
+      introHeading.textContent = config.intro_heading || defaultConfig.intro_heading;
+      introHeading.style.fontSize = `${baseSize * 1.6}px`;
+
+      const introText = document.getElementById('intro-text');
+      introText.textContent = config.intro_text || defaultConfig.intro_text;
+      introText.style.fontSize = `${baseSize * 1.2}px`;
+
+      const whyMatterHeading = document.getElementById('why-matter-heading');
+      whyMatterHeading.textContent = config.why_matter_heading || defaultConfig.why_matter_heading;
+      whyMatterHeading.style.fontSize = `${baseSize * 1.6}px`;
+
+      const whyMatterText = document.getElementById('why-matter-text');
+      whyMatterText.textContent = config.why_matter_text || defaultConfig.why_matter_text;
+      whyMatterText.style.fontSize = `${baseSize * 1.2}px`;
+
+      const threatsHeading = document.getElementById('threats-heading');
+      threatsHeading.textContent = config.threats_heading || defaultConfig.threats_heading;
+      threatsHeading.style.fontSize = `${baseSize * 1.6}px`;
+
+      const threatsText = document.getElementById('threats-text');
+      threatsText.textContent = config.threats_text || defaultConfig.threats_text;
+      threatsText.style.fontSize = `${baseSize * 1.2}px`;
+
+      const helpHeading = document.getElementById('help-heading');
+      helpHeading.textContent = config.help_heading || defaultConfig.help_heading;
+      helpHeading.style.fontSize = `${baseSize * 1.6}px`;
+
+      const allSectionHeadings = document.querySelectorAll('.section-heading');
+      allSectionHeadings.forEach(heading => {
+        heading.style.fontSize = `${baseSize * 1.6}px`;
+        heading.style.color = config.text_color || defaultConfig.text_color;
+      });
+
+      const allSectionTexts = document.querySelectorAll('.section-text');
+      allSectionTexts.forEach(text => {
+        text.style.fontSize = `${baseSize * 1.2}px`;
+      });
+    }
+
+    function mapToCapabilities(config) {
+      return {
+        recolorables: [
+          {
+            get: () => config.background_color || defaultConfig.background_color,
+            set: (value) => {
+              config.background_color = value;
+              window.elementSdk.setConfig({ background_color: value });
+            }
+          },
+          {
+            get: () => config.header_color || defaultConfig.header_color,
+            set: (value) => {
+              config.header_color = value;
+              window.elementSdk.setConfig({ header_color: value });
+            }
+          },
+          {
+            get: () => config.section_background || defaultConfig.section_background,
+            set: (value) => {
+              config.section_background = value;
+              window.elementSdk.setConfig({ section_background: value });
+            }
+          },
+          {
+            get: () => config.text_color || defaultConfig.text_color,
+            set: (value) => {
+              config.text_color = value;
+              window.elementSdk.setConfig({ text_color: value });
+            }
+          },
+          {
+            get: () => config.accent_color || defaultConfig.accent_color,
+            set: (value) => {
+              config.accent_color = value;
+              window.elementSdk.setConfig({ accent_color: value });
+            }
+          }
+        ],
+        borderables: [],
+        fontEditable: {
+          get: () => config.font_family || defaultConfig.font_family,
+          set: (value) => {
+            config.font_family = value;
+            window.elementSdk.setConfig({ font_family: value });
+          }
+        },
+        fontSizeable: {
+          get: () => config.font_size || defaultConfig.font_size,
+          set: (value) => {
+            config.font_size = value;
+            window.elementSdk.setConfig({ font_size: value });
+          }
+        }
+      };
+    }
+
+    function mapToEditPanelValues(config) {
+      return new Map([
+        ["page_title", config.page_title || defaultConfig.page_title],
+        ["intro_heading", config.intro_heading || defaultConfig.intro_heading],
+        ["intro_text", config.intro_text || defaultConfig.intro_text],
+        ["why_matter_heading", config.why_matter_heading || defaultConfig.why_matter_heading],
+        ["why_matter_text", config.why_matter_text || defaultConfig.why_matter_text],
+        ["threats_heading", config.threats_heading || defaultConfig.threats_heading],
+        ["threats_text", config.threats_text || defaultConfig.threats_text],
+        ["help_heading", config.help_heading || defaultConfig.help_heading]
+      ]);
+    }
+
+    if (window.elementSdk) {
+      window.elementSdk.init({
+        defaultConfig,
+        onConfigChange,
+        mapToCapabilities,
+        mapToEditPanelValues
+      });
+    }
+  </script>
+ <script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9a20bf126702d037',t:'MTc2MzczMzk3NC4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
